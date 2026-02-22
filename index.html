@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock Messenger – Скачать</title>
+    <style>
+        /* Подключаем красивый шрифт с Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap');
+
+        /* Сбрасываем отступы и задаем основные стили для всей страницы */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Шапка */
+        header {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        /* Социальные сети в шапке */
+        .social-header {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        /* Основной контейнер */
+        main {
+            flex: 1;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Блок с призывом к действию */
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Блок с фичами */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            background: #f0f4ff;
+            color: #4a5568;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* КНОПКА СКАЧИВАНИЯ */
+        .download-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            padding: 1.2rem 2.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+        }
+
+        .download-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .version {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Секция с инструкцией */
+        .instructions {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .instructions h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+            color: #555;
+        }
+
+        .instructions li {
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            margin-top: 2rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Социальные сети в подвале */
+        .social-footer {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            transition: background 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        /* Адаптация для мобильных устройств */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .download-button {
+                font-size: 1.1rem;
+                padding: 1rem 1.5rem;
+            }
+            
+            .features {
+                gap: 0.5rem;
+            }
+            
+            .feature {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .social-footer {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+            }
+
+            .social-link {
+                width: fit-content;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <h1>Clock Messenger</h1>
+        <p>Быстро. Безопасно. Бесплатно.</p>
+        
+        <!-- Социальные сети в шапке (иконки) -->
+        <div class="social-header">
+            <a href="https://youtube.com/@clockstudiooff?si=fSmE6_jbtdDTfYWX" target="_blank" class="social-icon" title="YouTube">
+                <svg viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+            </a>
+            <a href="https://t.me/clockMessengerOff" target="_blank" class="social-icon" title="Telegram">
+                <svg viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.035.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Основной блок с контентом -->
+    <main>
+        <section class="hero">
+            <!-- Здесь можно вставить логотип, если он есть -->
+            <!-- <img src="logo.png" alt="Clock Messenger Logo" class="logo" style="max-width: 120px; margin-bottom: 1rem;"> -->
+            
+            <h2>Ваш новый способ общения</h2>
+            <p class="description">
+                Clock Messenger — это мессенджер, который ценит ваше время и приватность.
+                Никакой рекламы, слежки и лишних функций. Только общение.
+            </p>
+
+            <!-- Список основных фич -->
+            <div class="features">
+                <div class="feature">🔒 Сквозное шифрование</div>
+                <div class="feature">⚡ Мгновенные сообщения</div>
+                <div class="feature">📁 Отправка файлов</div>
+                <div class="feature">🎨 Гибкая настройка</div>
+            </div>
+
+            <!-- КНОПКА СКАЧИВАНИЯ с правильным названием файла -->
+            <a href="135270_Clockmessenger.apk" download class="download-button">
+                📥 Скачать Clock Messenger (APK)
+            </a>
+            <p class="version">Версия 1.0.0 | 25 МБ</p>
+        </section>
+
+        <!-- Секция с инструкцией (очень полезно для пользователей) -->
+        <section class="instructions">
+            <h3>Как установить?</h3>
+            <ol>
+                <li>Скачайте APK-файл по кнопке выше.</li>
+                <li>На вашем Android-устройстве откройте скачанный файл.</li>
+                <li>Разрешите установку из неизвестных источников (если потребуется).</li>
+                <li>Готово! Откройте приложение и наслаждайтесь.</li>
+            </ol>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #777;">
+                ⚠️ Если при установке система запросит разрешение, перейдите в <strong>Настройки → Безопасность</strong> и включите "Неизвестные источники".
+            </p>
+        </section>
+        
+        <!-- Можно добавить секцию с версиями и историей изменений -->
+        <section class="instructions" style="margin-top: 1.5rem;">
+            <h3>Последние обновления</h3>
+            <ul style="padding-left: 1.5rem; color: #555;">
+                <li><strong>Версия 1.0.0</strong> — Первый релиз. Базовые функции: сообщения, файлы, шифрование.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <!-- Социальные сети в подвале (текстовые ссылки) -->
+        <div class="social-footer">
+            <a href="https://youtube.com/@clockstudiooff?si=fSmE6_jbtdDTfYWX" target="_blank" class="social-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                YouTube
+            </a>
+            <a href="https://t.me/clockMessengerOff" target="_blank" class="social-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.035.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.244-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                Telegram
+            </a>
+        </div>
+        
+        <p>© 2024 Clock Messenger. Все права защищены.</p>
+        <p>По вопросам: <a href="mailto:clockstudio45@gmail.com">clockstudio45@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>
